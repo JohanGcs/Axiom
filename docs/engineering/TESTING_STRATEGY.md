@@ -1,5 +1,14 @@
 # Testing strategy
 
+## A-001 — verificación local en Windows
+
+| Criterios | Evidencia |
+|---|---|
+| A001-01–05, 10 | Versiones en ADR-002. npm ci --strict-peer-deps, lint, typecheck y build finalizaron con código 0. Servidor local operativo. |
+| A001-06–07 | npm run test finalizó con código 0. Pasaron 10 casos de catálogos e idioma en src/i18n/messages.test.ts. |
+| A001-08–09 | Edge con perfil temporal, es-CO y en-US. Redirección a /today, 404 localizada y regreso con Tab y Enter. Tema claro y oscuro sin desbordamiento horizontal en Hoy a 360, 768 y 1280 px. |
+| A001-11–15 | git check-ignore protege archivos locales. CI definida en .github/workflows/ci.yml, pendiente de ejecución remota. README incluye el arranque sin credenciales. Se revisó el diff de especificaciones. |
+
 Purpose: demonstrate both Software Engineering and QA Automation. Adapt skills from EPAM to TypeScript; use new projects and synthetic fixtures, not proprietary course material.
 
 ## Pyramid and tooling
@@ -57,7 +66,7 @@ npm run test:e2e         # isolated app + Playwright
 npm run build
 ```
 
-These are proposed commands and will be implemented in A-001+; not runnable as this is specs only. Browser install and database setup documented from the verified toolchain. CI workflow: PR/push on main, Node pinned, npm ci, lint/types/unit/build, isolated integration suite and smoke E2E. Upload failure traces/screenshots only synthetic; retain short duration. Full E2E before release. Never use a production secret in fork PR. For free quota, optimize suite runtime, no scheduled expensive jobs without approval.
+A-001 implements install, lint, typecheck, test and build. Integration and E2E scripts remain planned for their respective slices. CI workflow: PR/push on main, Node pinned, npm ci, lint/types/unit/build, isolated integration suite and smoke E2E. Upload failure traces/screenshots only synthetic; retain short duration. Full E2E before release. Never use a production secret in fork PR. For free quota, optimize suite runtime, no scheduled expensive jobs without approval.
 
 ## Coverage and performance
 

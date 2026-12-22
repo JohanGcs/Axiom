@@ -1,7 +1,7 @@
 # Axiom — Inicio del proyecto
 **Baseline de especificación 1.0 · 21 de diciembre de 2026**
 
-Este paquete contiene especificaciones, no código de la aplicación. Es la fuente de verdad inicial para Johan Camilo y Codex. Los requisitos y criterios de aceptación son compromisos de alcance; las propuestas técnicas identificadas como pendientes se validan antes de implementarlas.
+El repositorio incluye la base de A-001. Consulta [README.md](README.md) para ejecutarla. Las secciones 2 y 3 conservan el proceso histórico de arranque. Los requisitos y criterios de aceptación son compromisos de alcance y las propuestas técnicas pendientes se validan antes de implementarlas.
 
 ## 1. Orden de lectura
 

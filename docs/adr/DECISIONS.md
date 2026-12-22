@@ -29,6 +29,12 @@ Status **Accepted (product)** = user chose it. **Proposed** = engineering propos
 8. Confirm UI tokens, original logo and screenshots after first design prototype. 
 9. If provider terms/quotas change, revise ADR and get approval before billing or switching.
 
+## ADR-002 — A-001, 2026-12-22
+
+Aceptada la base del monolito modular. Node 24.24.0, npm 11.21.3, Next.js 16.5.3 App Router, React y React DOM 19.3.1, TypeScript 5.9.3 estricto, Tailwind 4.3.5, Vitest 4.1.12 y ESLint 9.39.5. Versiones completas en package.json y package-lock.json. Catálogos planos ES/EN y negociación por Accept-Language sin prefijos de ruta. Lectura de cabeceras en servidor implica renderizado por solicitud.
+
+ESLint 9 está fuera de soporte. Revisar la compatibilidad de eslint-plugin-import, eslint-plugin-jsx-a11y y eslint-plugin-react antes de actualizar a 10. Se desactivan las escrituras administradas de Next en AGENTS.md. Revisar actualizaciones manualmente. Las licencias directas son MIT y Apache-2.0. Antes de distribuir, revisar avisos y obligaciones de dependencias transitivas incluidas LGPL, MPL y CC-BY. ADR-010 y proveedores siguen pendientes.
+
 ## ADR template
 
 - Title, date, status

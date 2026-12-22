@@ -2,7 +2,22 @@
 
 A personal productivity system for turning tasks, commitments and goals into realistic, explainable schedules.
 
-**Status:** Product specification — implementation has not started.
+**Status** — A-001 implemented locally. The bilingual Today page is a development shell. Product features below are planned.
+
+## Desarrollo local
+
+Usa Node 24.24.0 con npm 11.21.3. En Windows abre Git Bash en la raíz del proyecto. Si acabas de instalar Node, reinicia IntelliJ para actualizar el PATH. No se necesitan cuentas ni archivos de entorno.
+
+```bash
+node -v
+npm -v
+npm ci --strict-peer-deps
+npm run dev -- --hostname 127.0.0.1
+```
+
+Abre [Axiom local](http://127.0.0.1:3000). La raíz redirige a `/today`. La página respeta el idioma preferido del navegador (ES o EN, español por defecto) y el tema del sistema. Visita `/missing` para comprobar el regreso por teclado. Detén el servidor con Ctrl+C.
+
+Ejecuta `npm run lint`, `npm run typecheck`, `npm run test` y `npm run build` para reproducir las comprobaciones de CI. Tras compilar, `npm run start -- --hostname 127.0.0.1` sirve la versión de producción local.
 
 Axiom is designed for personal use first, with a responsive web application and installable PWA experience. The planned scheduling engine respects fixed events, deadlines and protected time while keeping the user in control.
 
@@ -17,7 +32,7 @@ Axiom is designed for personal use first, with a responsive web application and 
 
 ## Engineering direction
 
-TypeScript, Next.js, React, PostgreSQL, Supabase Auth, automated testing with Vitest and Playwright, CI with GitHub Actions. The architecture and service choices will be verified during bootstrap.
+Next.js App Router, React, strict TypeScript, Tailwind CSS, Vitest and GitHub Actions. PostgreSQL, Supabase Auth and a persistent Playwright suite remain planned.
 
 ## Documentation
 
