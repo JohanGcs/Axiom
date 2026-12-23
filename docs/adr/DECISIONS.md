@@ -6,8 +6,8 @@ Status **Accepted (product)** = user chose it. **Proposed** = engineering propos
 |---|---|---|
 | ADR-001 | Accepted (product) | Name Axiom, personal-first, responsive PWA, ES/EN, minimal, hybrid planner, open source intent, zero-cost target. Name availability unresolved. |
 | ADR-002 | Proposed | Modular monolith Next.js/TypeScript vs Java+separate frontend: reduce operational overhead, broaden technical stack, shared types. Compromise: learn TypeScript; validate runtime/deps. |
-| ADR-003 | Proposed | PostgreSQL/Supabase over localStorage or bespoke backend. Relational constraints, auth/RLS, multi-device persistence; service quotas and vendor dependency. Local test DB with migrations. |
-| ADR-004 | Proposed | Invite-only deployment; choose Supabase Auth provider (Google sign-in separate from OAuth calendar permissions or email) after reviewing provider limits, delivery and callback security. No open signup initially. |
+| ADR-003 | Accepted locally | PostgreSQL, Docker and Supabase CLI 3.8.0 with config.jsonc. Synthetic local accounts and reversible migrations. Hosted services remain unapproved. |
+| ADR-004 | Accepted locally | Invitation-only email/password using Supabase Auth, supabase-js 2.121.0 and SSR 0.12.7. Mailpit for local invite/recovery. No public signup, Google OAuth or external email. |
 | ADR-005 | Proposed | Greedy deterministic scheduler first, no LLM; user approval and hard constraints. Not globally optimal; benchmark alternatives later if needed. |
 | ADR-006 | Proposed | Native app not required; PWA static shell only offline; no caching user data, no offline write queue. Tradeoff no full offline; lower risk. |
 | ADR-007 | Proposed | Google Calendar/Tasks read-only with bounded manual refresh. Avoid conflict/verification complexity of writes; stale UX. Google Tasks due separate from deadline. |

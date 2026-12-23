@@ -1,5 +1,11 @@
 # Testing strategy
 
+## A-003 — validación local en Windows con Docker y Supabase
+
+- A003-01–04, 14–16. Migración en PostgreSQL 17 local. Reversión vacía y reaplicación ensayadas en PGlite. npm run test:integration pasó con dos cuentas, un anónimo, registro cerrado, restricciones de columnas y escrituras concurrentes. Cero usuarios y perfiles tras limpiar las pruebas, antes de la invitación manual.
+- A003-05–13, 17–19. Chromium y Mailpit verificaron invitación, recuperación, acceso, bienvenida, preferencias, conflicto entre sesiones, cookies HttpOnly, no-store, pérdida de sesión al guardar, cierre entre pestañas, historial, navegación ES/EN y axe en vistas seleccionadas. Borrar la cookie simula la pérdida de sesión, no el transcurso del plazo real del token.
+- A003-20–23. Lint, tipos, 24 pruebas unitarias, build, integración y 15 pruebas E2E con salida 0. Puertos 54321, 54322 y 54324 verificados en 127.0.0.1. Pendientes revisión humana, caducidad real, dispositivos físicos y CI remota.
+
 ## A-002 — verificación local en Windows
 
 | Criterios | Evidencia |
