@@ -1,32 +1,52 @@
 @import "tailwindcss";
-
-:root {
-  color-scheme: light dark;
-  --background: light-dark(#fafafa, #09090b);
-  --text: light-dark(#18181b, #fafafa);
-  --border: light-dark(#e4e4e7, #27272a);
-  --muted: light-dark(#52525b, #a1a1aa);
-  --accent: light-dark(#6d28d9, #a78bfa);
-}
+@import "../styles/tokens.css";
+@import "../styles/navigation.css";
+@import "../styles/settings.css";
 
 body {
   background: var(--background);
   color: var(--text);
-  font-family: system-ui, sans-serif;
   overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
 }
 
-h1 {
-  margin-bottom: 1rem;
-  font-size: clamp(2rem, 5vw, 3rem);
-  line-height: 1.15;
-  font-weight: 650;
-  letter-spacing: -0.04em;
+h1, h2, legend { font-weight: 600; letter-spacing: -.025em; line-height: 1.2; }
+h1 { font-size: clamp(1.75rem, 3vw, 2rem); }
+h2, legend { font-size: clamp(1.25rem, 2vw, 1.5rem); }
+hr { border-color: var(--border); }
+button, select { cursor: pointer; }
+button, a { transition: color 150ms, background-color 150ms; }
+button { display: grid; place-items: center; min-width: 44px; min-height: 44px; border-radius: 8px; }
+button:hover { background-color: var(--raised); }
+svg { width: 20px; height: 20px; flex: none; stroke-width: 1.7; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+main:focus { outline: none; }
+
+.empty {
+  display: flex;
+  min-height: 72dvh;
+  padding: 32px var(--gutter);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
+.emblem {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
+  background: var(--selected);
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+  color: var(--accent);
+  margin-bottom: 24px;
+}
+.emblem svg { width: 32px; height: 32px; stroke-width: 1.5; }
+.status { color: var(--accent); font-size: .8125rem; font-weight: 500; margin-bottom: 8px; }
+.empty p { max-width: 38ch; color: var(--muted); margin-top: 12px; line-height: 1.6; }
+.back { display: inline-grid; align-items: center; min-height: 44px; margin-top: 16px; color: var(--accent); text-decoration: underline; }
 
-a { color: var(--accent); }
-
-:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 4px;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }

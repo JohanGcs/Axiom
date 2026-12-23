@@ -1,10 +1,16 @@
 # Axiom — Design System & UX
 
+## A-002 · V2 aprobada
+
+La marca Ejes combina una A abierta y un eje horizontal, con el nombre axiom en minúsculas. El símbolo se dibuja en SVG en `src/components/brand.tsx`. Geist se sirve localmente. Los valores efectivos viven en `src/styles/tokens.css`. En oscuro se usa #C4A7FF para texto de acento y un borde interactivo más visible que el separador decorativo.
+
+La barra mide 232 px o 68 px desde 1024 px. Entre 768 y 1023 px se usa la barra compacta con diálogo lateral. Por debajo de 768 px hay cuatro destinos y el menú Más. Hoy usa una casa en todos los tamaños. Ajustes es la vista funcional de esta entrega. El planificador solo tiene acceso directo por URL hasta incorporar sus entradas desde Hoy y Calendario. Los bocetos con datos de ejemplo describen entregas futuras.
+
 ## 1. Dirección visual
 
 Minimalismo premium, con personalidad propia: superficie oscura casi negra, acentos violeta sobrios, tipografía precisa, bordes finos, espacios bien definidos y transiciones discretas. Inspiraciones de calidad: Linear / Raycast, pero no copiar diseños, activos ni pantallas propietarias.
 
-- Marca provisional: wordmark **axiom** en minúscula + símbolo geométrico original basado en ejes/intersección, a diseñar después.
+- Marca elegida: **axiom** con el símbolo Ejes.
 - En escritorio, navegar y decidir; en móvil, capturar y ejecutar; en tablet, revisar y editar mediante toque.
 - Densidad de información equilibrada, sin tarjetas redundantes, gráficos decorativos ni métricas ficticias.
 - No utilizar imágenes genéricas de stock en la interfaz operativa. Iconos Lucide coherentes; ninguna acción depende únicamente de un icono o color.

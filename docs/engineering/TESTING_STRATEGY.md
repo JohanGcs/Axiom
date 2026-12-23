@@ -1,5 +1,15 @@
 # Testing strategy
 
+## A-002 — verificación local en Windows
+
+| Criterios | Evidencia |
+|---|---|
+| A002-01–09 | V2 y Ejes. Playwright en Chromium comprueba las ocho rutas, historial, barra contraída, menú móvil y panel de tablet. |
+| A002-10–14 | Selección activa, catálogos, preferencias, recarga, almacenamiento bloqueado, salto al contenido y retorno del foco con Escape. US-017 sigue parcial hasta contar con sincronización por usuario. |
+| A002-15–18 | axe sin infracciones detectadas en Hoy, Ajustes claro y oscuro y menú móvil. Ajustes sin desbordamiento horizontal en 360, 390, 767, 768, 1023, 1024, 1280, 1440 y 1920 px en ES/EN y ambos temas. Vistas pendientes identificadas. |
+| A002-19–23 | npm ci aislado, lint, typecheck, test (13), build y test:e2e (8) con salida 0. La primera prueba de Edge agotó el tiempo durante axe. Chromium pasó dos veces con el análisis antes del salto por teclado. CI remota pendiente. |
+| A002-24 | Pendiente revisión visual del propietario. Las pruebas automatizadas no certifican WCAG. Faltan dispositivos físicos y lector de pantalla. |
+
 ## A-001 — verificación local en Windows
 
 | Criterios | Evidencia |
@@ -66,7 +76,7 @@ npm run test:e2e         # isolated app + Playwright
 npm run build
 ```
 
-A-001 implements install, lint, typecheck, test and build. Integration and E2E scripts remain planned for their respective slices. CI workflow: PR/push on main, Node pinned, npm ci, lint/types/unit/build, isolated integration suite and smoke E2E. Upload failure traces/screenshots only synthetic; retain short duration. Full E2E before release. Never use a production secret in fork PR. For free quota, optimize suite runtime, no scheduled expensive jobs without approval.
+A-002 adds Playwright to the A-001 checks. Integration tests remain planned for A-003. CI runs on PR/push to main with pinned Node, npm ci, lint, types, unit, build and Chromium smoke tests. Upload only synthetic failure traces and screenshots with short retention. Run full E2E before release. Never use a production secret in fork PR. Avoid scheduled expensive jobs without approval.
 
 ## Coverage and performance
 

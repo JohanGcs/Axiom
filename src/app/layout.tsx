@@ -1,19 +1,24 @@
 import type { ReactNode } from "react";
-import { getMessages } from "../i18n/messages";
+import { cookies, headers } from "next/headers";
+import { GeistSans } from "geist/font/sans";
+import { preferences } from "../i18n/preferences";
+import { PreferencesProvider } from "../components/preferences-provider";
 import "./globals.css";
 
 export const metadata = { title: "Axiom" };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  const { locale } = await getMessages();
+  const jar = await cookies();
+  const initial = preferences(
+    jar.get("axiom-theme")?.value,
+    jar.get("axiom-language")?.value,
+    (await headers()).get("accept-language"),
+  );
+  const lang = initial.language === "browser" ? initial.browser : initial.language;
   return (
-    <html lang={locale}>
-      <body className="mx-auto max-w-3xl px-6 py-10 sm:px-12">
-        <header className="border-b border-[var(--border)] pb-5 text-xl font-semibold tracking-tight">
-          <span aria-hidden="true" className="mr-2 text-[var(--accent)]">✳</span>
-          axiom
-        </header>
-        <main className="pt-14 sm:pt-24">{children}</main>
+    <html lang={lang} data-theme={initial.theme} className={GeistSans.className}>
+      <body>
+        <PreferencesProvider initial={initial}>{children}</PreferencesProvider>
       </body>
     </html>
   );

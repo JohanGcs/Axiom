@@ -1,0 +1,77 @@
+.settings { max-width: 900px; margin: 0 auto; padding: clamp(36px, 9vh, 96px) var(--gutter); }
+.settings fieldset { min-width: 0; width: 100%; }
+.settings hr { margin: clamp(32px, 5vw, 56px) 0; }
+.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 2vw, 28px); margin-top: 28px; }
+.choices label { cursor: pointer; border-radius: 12px; }
+.choices label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 6px; }
+.choices label > span { display: flex; align-items: center; gap: 9px; margin-top: 14px; }
+.choices span i {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--border-interactive);
+}
+.choices span svg { width: 14px; height: 14px; stroke-width: 3; }
+.choices input:checked ~ span i { background: var(--accent); color: var(--background); border: 0; }
+.preview {
+  position: relative;
+  aspect-ratio: 1.38;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--border-interactive);
+  overflow: hidden;
+}
+.choices label:hover .preview, .choices input:checked + .preview {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* Miniature theme samples, isolated from the active color scheme. */
+.mini {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 18% 1fr;
+  background: light-dark(#fff, #101014);
+  color-scheme: light;
+  --ink: light-dark(#a7a7b2, #5a5a66);
+  --purple: light-dark(#7c3aed, #c4a7ff);
+}
+.dark .mini, .auto .mini:last-child { color-scheme: dark; }
+.auto .mini:last-child { clip-path: polygon(62% 0, 100% 0, 100% 100%, 38% 100%); }
+.mini div { display: flex; flex-direction: column; justify-content: space-between; }
+.mini div:first-child { padding: 31% 0 58%; align-items: center; border-right: 1px solid var(--ink); }
+.mini .brand { width: 52%; display: block; }
+.mini .brand svg { color: var(--purple); width: 100%; height: auto; }
+.mini .brand span { display: none; }
+.mini i { display: block; border-radius: 3px; background: var(--ink); }
+.mini div:first-child i { width: 24%; aspect-ratio: 1; }
+.mini div:first-child i:nth-child(2) { background: var(--purple); }
+.mini div:last-child { padding: 10%; }
+.mini div:last-child i { height: 11%; opacity: .55; }
+.mini div:last-child i:first-child { width: 38%; height: 7%; }
+.mini div:last-child i:nth-child(2) { width: 68%; margin-bottom: 9%; }
+.mini div:last-child i:nth-child(4) { background: var(--purple); }
+.mini div:last-child i:nth-child(5) { background: #2cc5a3; }
+.mini div:last-child i:last-child { background: #fbbf24; }
+.language { display: flex; justify-content: space-between; align-items: center; margin: 28px 0 16px; gap: 12px; }
+.language span { position: relative; }
+.language svg { position: absolute; top: 12px; right: 14px; pointer-events: none; }
+.language select {
+  appearance: none;
+  width: 100%;
+  padding: 0 44px 0 14px;
+  min-height: 44px;
+  background: var(--surface);
+  border: 1px solid var(--border-interactive);
+  border-radius: 8px;
+}
+.settings p { font-size: .875rem; color: var(--muted); }
+
+@media (width < 600px) {
+  .choices { gap: 16px; grid-template-columns: 1fr; }
+  .choices label { display: flex; align-items: center; gap: 20px; }
+  .choices label > span { margin: 0; }
+  .preview { width: 32%; border-radius: 8px; }
+  .language { flex-direction: column; align-items: stretch; }
+}

@@ -35,6 +35,10 @@ Aceptada la base del monolito modular. Node 24.24.0, npm 11.21.3, Next.js 16.5.3
 
 ESLint 9 está fuera de soporte. Revisar la compatibilidad de eslint-plugin-import, eslint-plugin-jsx-a11y y eslint-plugin-react antes de actualizar a 10. Se desactivan las escrituras administradas de Next en AGENTS.md. Revisar actualizaciones manualmente. Las licencias directas son MIT y Apache-2.0. Antes de distribuir, revisar avisos y obligaciones de dependencias transitivas incluidas LGPL, MPL y CC-BY. ADR-010 y proveedores siguen pendientes.
 
+## ADR-013 — A-002, 2026-12-22
+
+V2 y Ejes aprobados. Geist 1.10.0 (OFL-1.1) y lucide-react 1.95.0 (ISC). Playwright 1.66.1 (Apache-2.0) y @axe-core/playwright 4.14.1 (MPL-2.0) solo en desarrollo. El servidor valida las cookies axiom-theme y axiom-language al renderizar. El navegador permite cambios sin recarga, incluso si no puede guardarlos. La clave local axiom-rail solo indica la preferencia de navegación. Sin sincronización de cuenta hasta A-003. El grupo (workspace) separa la navegación de las futuras rutas de acceso y no proporciona autorización.
+
 ## ADR template
 
 - Title, date, status
